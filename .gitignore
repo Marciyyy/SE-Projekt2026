@@ -1,0 +1,23 @@
+# Eclipse
+.project
+.cproject
+.settings/
+.metadata/
+
+# Build-Ordner
+Debug/
+Release/
+build/
+
+# Object files
+*.o
+*.obj
+
+# Executables
+*.exe
+
+# Logs
+*.log
+
+
+.vs/

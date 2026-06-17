@@ -1,0 +1,54 @@
+﻿<Window x:Class="SoftwareEngineering_v1.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:SoftwareEngineering_v1"
+        mc:Ignorable="d"
+        Title="MainWindow" Height="643" Width="900">
+    <Grid>
+        <TextBox Name="LandBox" Text="Location" Foreground="Gray" HorizontalAlignment="Left" Margin="240,64,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Width="140" GotFocus="LandBox_GotFocus" LostFocus="LandBox_LostFocus" Height="80"/>
+        <TextBox Name="StadtBox" HorizontalAlignment="Left" Margin="400,135,0,0" TextWrapping="Wrap" Text="Stadt" Foreground="Gray" VerticalAlignment="Top" Width="140" GotFocus="StadtBox_GotFocus" LostFocus="StadtBox_LostFocus"/>
+        <TextBox Name="StraßeBox" HorizontalAlignment="Left" Margin="240,158,0,0" TextWrapping="Wrap" Text="Straße" Foreground="Gray" VerticalAlignment="Top" Width="140" GotFocus="StraßeBox_GotFocus" LostFocus="StraßeBox_LostFocus"/>
+        <TextBox Name="HausnrBox" HorizontalAlignment="Left" Margin="400,158,0,0" TextWrapping="Wrap" Text="Hausnummer" Foreground="Gray" VerticalAlignment="Top" Width="140" GotFocus="HausnrBox_GotFocus" LostFocus="HausnrBox_LostFocus"/>
+        <Button x:Name ="BerechnungStartenButton" Content="Berechnung Starten" HorizontalAlignment="Left" Margin="240,204,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="BerechnungStartenButton_Click"/>
+        <Button x:Name="SpeicherButton" Content="Prognose speichern" IsEnabled="False" HorizontalAlignment="Left" Margin="400,204,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="SpeichernButton_Click"/>
+        <TextBlock HorizontalAlignment="Left" Margin="30,59,0,0" TextWrapping="Wrap" VerticalAlignment="Top" Height="231" Width="150"><Run Text="Bitte geben Sie die gewünschte Adresse, sowie die nötigen Angaben Ihrer Solaranlage ein"/><Run Text=" und betätigen Sie anschließend den Knopf &quot;Berechnung starten&quot;"/><LineBreak/><Run/><LineBreak/><Run Language="de-de" Text="Optional können Sie die Prognose nach einer erfolgreichen Berechnung als PDF-Dokument speichern und in der Liste aufrufen"/><LineBreak/><Run/><LineBreak/><Run/></TextBlock>
+        <TextBlock HorizontalAlignment="Left" Margin="310,10,0,0" TextWrapping="Wrap" Text="Energieertragsprognose" FontSize="30" FontStyle="Normal" VerticalAlignment="Top" Height="48" Width="338"/>
+
+        <ListBox Name="ModulListBox" Margin="595,104,185,220" HorizontalAlignment="Left" VerticalAlignment="Top" Width="100" Height="170" KeyDown="ModulListBox_KeyDown"/>
+        <Button Content="Modul hinzufügen" HorizontalAlignment="Left" Margin="745,104,0,0" VerticalAlignment="Top" Height="40" Width="106" Click="HinzufügenButton_Click"/>
+        <TextBox x:Name="ModulEintragBox" HorizontalAlignment="Left" Margin="595,59,0,0" TextWrapping="Wrap" Text="Modul Leistung eintragen" Foreground="Gray" VerticalAlignment="Top" Width="100" GotFocus="ModulEintragBox_GotFocus" LostFocus="ModulEintragBox_LostFocus" PreviewTextInput="ModulEintragBox_PreviewTextInput" KeyDown="ModulEintragBox_KeyDown"/>
+        <Button Content="Modul Löschen" HorizontalAlignment="Left" Margin="745,187,0,0" VerticalAlignment="Top" Height="40" Width="106" Click="LöschenButton_Click"/>
+
+
+        <TextBlock HorizontalAlignment="Left" Margin="21,326,0,0" TextWrapping="Wrap" Text="Berechnete Prognose:" FontSize="25" FontStyle="Normal" VerticalAlignment="Top" Width="249"/>
+        <TextBlock HorizontalAlignment="Left" Margin="21,364,0,0" TextWrapping="Wrap" Text="Eingegebene Adresse: " VerticalAlignment="Top" Width="129"/>
+        <TextBlock HorizontalAlignment="Left" Margin="21,388,0,0" TextWrapping="Wrap" Text="Koordinaten: " VerticalAlignment="Top" Width="129"/>
+        <TextBlock HorizontalAlignment="Left" Margin="21,412,0,0" TextWrapping="Wrap" Text="PV-Anlage: " VerticalAlignment="Top" Width="129"/>
+        <TextBlock HorizontalAlignment="Left" Margin="21,460,0,0" TextWrapping="Wrap" Text="Ergebnis: " VerticalAlignment="Top" Width="129"/>
+        <TextBlock x:Name="AdressErgebnisBlock" HorizontalAlignment="Left" Margin="155,364,0,0" TextWrapping="Wrap" Text="---" VerticalAlignment="Top" Width="324"/>
+        <TextBlock x:Name="KoordinatenErgebnisBlock" HorizontalAlignment="Left" Margin="155,388,0,0" TextWrapping="Wrap" Text="---" VerticalAlignment="Top" Width="324"/>
+        <TextBlock x:Name="PVErgebnisBlock" HorizontalAlignment="Left" Margin="155,412,0,0" TextWrapping="Wrap" Text="---" VerticalAlignment="Top" Width="324"/>
+        <TextBlock x:Name="ErgebnisErgebnisBlock" HorizontalAlignment="Left" Margin="155,460,0,0" TextWrapping="Wrap" Text="---" VerticalAlignment="Top" Width="324"/>
+
+        <Button Content="Reset" HorizontalAlignment="Left" Margin="240,262,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="ResetButton_Click"/>
+        <TextBlock HorizontalAlignment="Left" Margin="504,326,0,0" TextWrapping="Wrap" FontSize="25" FontStyle="Normal" VerticalAlignment="Top" Width="319"><Run Text="Gespeicherte"/><Run Text=" Prognose"/><Run Language="de-de" Text="n"/><Run Text=":"/></TextBlock>
+
+        <ListBox x:Name="PdfSpeicherListBox" Margin="504,372,0,0" HorizontalAlignment="Left" VerticalAlignment="Top" Width="347" Height="142" MouseDoubleClick="ViewSinglePDFButton_Click"/>
+        <Button Content="Pdf-Eintrag löschen" HorizontalAlignment="Left" Margin="504,519,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="PdfLöschenButton_Click"/>
+        <Button Content="Listen Reset" HorizontalAlignment="Left" Margin="731,519,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="PdfListeLöschenButton_Click"/>
+        <Button Content="View_Single_PDF" HorizontalAlignment="Left" Margin="504,564,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="ViewSinglePDFButton_Click"/>
+        <Button Content="Save_PDF_As" HorizontalAlignment="Left" Margin="731,564,0,0" VerticalAlignment="Top" Height="40" Width="120" Click="Save_PDF_As_Button_Click"/>
+        <TextBlock HorizontalAlignment="Left" Margin="21,436,0,0" TextWrapping="Wrap" Text="Sonnenstunden: " VerticalAlignment="Top" Width="129"/>
+        <TextBlock x:Name="SonnenstundenBlock" HorizontalAlignment="Left" Margin="155,436,0,0" TextWrapping="Wrap" Text="---" VerticalAlignment="Top" Width="324"/>
+
+
+
+    </Grid>
+
+
+
+</Window>
+
+
